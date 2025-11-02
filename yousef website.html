@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Yousuf - Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+ 
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgb(12, 206, 255);
+        }
+
+        .header-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #31d6ff;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #374151;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color:  #31d6ff;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #374151;
+        }
+
+ 
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5rem 1rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom right, white, rgba(142, 199, 213, 0.2), rgba(142, 199, 213, 0.3));
+            opacity: 0.8;
+        }
+
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-content {
+            animation: fadeInLeft 0.7s ease-out;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #111827;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content .highlight {
+            color: #31d6ff;
+        }
+
+        .hero-subtitle {
+            font-size: 1.875rem;
+            color: #374151;
+            font-weight: 300;
+            margin-bottom: 1rem;
+        }
+
+        .hero-description {
+            font-size: 1.125rem;
+            color: #6B7280;
+            max-width: 40rem;
+            margin-bottom: 2rem;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: #31d6ff;
+            color: white;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #31d6ff;
+            border: 2px solid #31d6ff;
+        }
+
+        .btn-outline:hover {
+            background: rgba(142, 199, 213, 0.1);
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            animation: fadeInRight 0.7s ease-out;
+        }
+
+        .profile-wrapper {
+            position: relative;
+        }
+
+        .profile-glow {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: #31d6ff;
+            filter: blur(3rem);
+            opacity: 0.2;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .profile-image {
+            position: relative;
+            width: 24rem;
+            height: 24rem;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 8px solid white;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 1s ease-in-out infinite;
+            color: #31d6ff;
+        }
+
+        #about {
+            padding: 5rem 1rem;
+            background: white;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #111827;
+            margin-bottom: 1.5rem;
+        }
+
+        .divider {
+            width: 6rem;
+            height: 4px;
+            background: #31d6ff;
+            margin: 0 auto 2rem;
+            border-radius: 9999px;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 1.125rem;
+            color: #6B7280;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(142, 199, 213, 0.1), white);
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 1px solid rgba(142, 199, 213, 0.3);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(142, 199, 213, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #31d6ff;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #6B7280;
+            font-weight: 500;
+        }
+
+        /* Ventures Section */
+        #ventures {
+            padding: 5rem 1rem;
+            background: linear-gradient(to bottom right, rgba(142, 199, 213, 0.1), white);
+        }
+
+        .ventures-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .venture-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .venture-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: #31d6ff;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .venture-card:hover {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .venture-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .venture-icon {
+            display: inline-flex;
+            padding: 1rem;
+            background:  #31d6ff;
+            border-radius: 1rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .venture-card:hover .venture-icon {
+            transform: scale(1.1);
+        }
+
+        .venture-icon i {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .venture-card h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #111827;
+            margin-bottom: 0.75rem;
+        }
+
+        .venture-card p {
+            color: #6B7280;
+        }
+
+       
+        #ecommerce {
+            padding: 5rem 1rem;
+            background: white;
+        }
+
+        .ecommerce-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .ecommerce-card {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            background: white;
+            border: 1px solid rgba(142, 199, 213, 0.3);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s;
+        }
+
+        .ecommerce-card:hover {
+            border-color:  #31d6ff;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .ecommerce-icon {
+            flex-shrink: 0;
+            padding: 1.5rem;
+            background: #31d6ff;
+            border-radius: 1rem;
+            transition: transform 0.3s;
+        }
+
+        .ecommerce-card:hover .ecommerce-icon {
+            transform: scale(1.1);
+        }
+
+        .ecommerce-icon i {
+            font-size: 3rem;
+            color: white;
+        }
+
+        .ecommerce-content {
+            flex: 1;
+        }
+
+        .ecommerce-content h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #111827;
+            margin-bottom: 0.75rem;
+        }
+
+        .ecommerce-content p {
+            font-size: 1.125rem;
+            color: #6B7280;
+        }
+
+        /* Work Section */
+        #work {
+            padding: 5rem 1rem;
+            background: linear-gradient(to bottom right, rgba(142, 199, 213, 0.1), white);
+        }
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .work-card {
+            background: white;
+            border: 1px solid rgba(142, 199, 213, 0.3);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .work-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: #31d6ff;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .work-card:hover {
+            border-color: #31d6ff;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .work-card:hover::before {
+            opacity: 0.05;
+        }
+
+        .work-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .work-card h3 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #111827;
+            transition: color 0.3s;
+        }
+
+        .work-card:hover h3 {
+            color: #31d6ff;
+        }
+
+        .external-icon {
+            color: #31d6ff;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .work-card:hover .external-icon {
+            opacity: 1;
+        }
+
+        .work-card p {
+            color: #6B7280;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .work-link {
+            color: #31d6ff;
+            font-weight: 500;
+            font-size: 0.875rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .work-card:hover .work-link {
+            text-decoration: underline;
+        }
+
+     
+        #contact {
+            padding: 5rem 1rem;
+            background: white;
+        }
+
+        .contact-content {
+            max-width: 48rem;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-item {
+            background: linear-gradient(135deg, rgba(142, 199, 213, 0.1), white);
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 1px solid rgba(142, 199, 213, 0.3);
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(142, 199, 213, 0.2);
+        }
+
+        .contact-item i {
+            font-size: 2rem;
+            color:  #31d6ff;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item p {
+            font-size: 1.125rem;
+            color: #6B7280;
+        }
+
+        .contact-item a {
+            color: #31d6ff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(to right, white, rgba(142, 199, 213, 0.1));
+            border-top: 1px solid rgba(142, 199, 213, 0.3);
+            padding: 3rem 1rem;
+        }
+
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-quote {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: #374151;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-copyright {
+            color: #6B7280;
+            margin-top: 1.5rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.2;
+            }
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+
+     
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 1rem;
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.5rem;
+            }
+
+            .profile-image {
+                width: 20rem;
+                height: 20rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .ventures-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .work-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <div class="header-container">
+            <div class="logo">Dr. Yousuf</div>
+            <nav id="nav">
+                <a href="#hero">Home</a>
+                <a href="#about">About</a>
+                <a href="#ventures">Ventures</a>
+                <a href="#ecommerce">E-Commerce</a>
+                <a href="#work">My Work</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Hi, I'm <span class="highlight">Dr. Yousuf</span></h1>
+                <p class="hero-subtitle">Entrepreneur | E-Commerce Expert | Innovator</p>
+                <p class="hero-description">
+                    Building successful ventures across healthcare, e-commerce, and innovation.
+                </p>
+                <div class="button-group">
+                    <a href="#work" class="btn btn-primary">
+                        Explore My Work
+                        <i class="fas fa-arrow-down"></i>
+                    </a>
+                    <a href="#contact" class="btn btn-outline">
+                        Contact Me
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="profile-wrapper">
+                    <div class="profile-glow"></div>
+                    <div class="profile-image">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect width='400' height='400' fill='%23E0F2FE'/%3E%3Ctext x='50%25' y='50%25' font-family='Arial' font-size='24' fill='%233B82F6' text-anchor='middle' dy='.3em'%3EDr. Yousuf%3C/text%3E%3C/svg%3E" alt="Dr. Yousuf">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-arrow-down"></i>
+        </div>
+    </section>
+
+
+    <section id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>About Me</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>
+                        With a passion for innovation and entrepreneurship, I've built a diverse portfolio spanning healthcare, e-commerce, and technology ventures.
+                    </p>
+                    <p>
+                        My journey combines medical expertise with business acumen, creating sustainable solutions that make a real impact in people's lives.
+                    </p>
+                    <p>
+                        From leading pharmaceutical operations to revolutionizing e-commerce strategies, I thrive on turning vision into reality.
+                    </p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">12+</div>
+                        <div class="stat-label">Active Businesses</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">10+</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Countries</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Dedication</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="ventures">
+        <div class="container">
+            <div class="section-header">
+                <h2>Entrepreneurial Ventures</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="ventures-grid">
+                <div class="venture-card">
+                    <div class="venture-icon">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <h3>Pharmacy</h3>
+                    <p>Leading pharmaceutical retail operations</p>
+                </div>
+                <div class="venture-card">
+                    <div class="venture-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Pharmaceutical Industry</h3>
+                    <p>Strategic pharmaceutical ventures</p>
+                </div>
+                <div class="venture-card">
+                    <div class="venture-icon">
+                        <i class="fas fa-hospital"></i>
+                    </div>
+                    <h3>Hospital</h3>
+                    <p>Healthcare facility management</p>
+                </div>
+                <div class="venture-card" onclick="window.open('https://www.foundersclubofficial.com', '_blank')">
+                    <div class="venture-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Founders Club Company</h3>
+                    <p>Empowering entrepreneurs worldwide</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="ecommerce">
+        <div class="container">
+            <div class="section-header">
+                <h2>E-Commerce Expertise</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="ecommerce-list">
+                <div class="ecommerce-card">
+                    <div class="ecommerce-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <div class="ecommerce-content">
+                        <h3>Amazon Orient Ambassador</h3>
+                        <p>Leading Amazon marketplace strategies and seller development</p>
+                    </div>
+                </div>
+                <div class="ecommerce-card">
+                    <div class="ecommerce-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="ecommerce-content">
+                        <h3>Shopify Dropship Director</h3>
+                        <p>Managing dropshipping operations across UK, USA, and UAE</p>
+                    </div>
+                </div>
+                <div class="ecommerce-card">
+                    <div class="ecommerce-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="ecommerce-content">
+                        <h3>Fiverr Pro Partner + Board Member</h3>
+                        <p>Elite service provider and strategic advisor</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="work">
+        <div class="container">
+            <div class="section-header">
+                <h2>Explore My Work</h2>
+                <div class="divider"></div>
+                <p style="font-size: 1.125rem; color: #6B7280; max-width: 48rem; margin: 0 auto;">
+                    Discover the diverse portfolio of businesses and ventures I've built and manage
+                </p>
+            </div>
+            <div class="work-grid">
+                <div class="work-card" onclick="window.open('https://www.foundersclubofficial.com', '_blank')">
+                    <div class="work-header">
+                        <h3>Founders Club Official</h3>
+                        <i class="fas fa-external-link-alt external-icon"></i>
+                    </div>
+                    <p>Entrepreneurship hub</p>
+                    <div class="work-link">Visit Website →</div>
+                </div>
+                <div class="work-card" onclick="window.open('https://foundersclub.com', '_blank')">
+                    <div class="work-header">
+                        <h3>Founders Club Products</h3>
+                        <i class="fas fa-external-link-alt external-icon"></i>
+                    </div>
+                    <p>Premium products</p>
+                    <div class="work-link">Visit Website →</div>
+                </div>
+                <div class="work-card" onclick="window.open('https://www.facebook.com/share/1FdNYFQzwX/', '_blank')">
+                    <div class="work-header">
+                        <h3>Facebook Page</h3>
+                        <i class="fas fa-external-link-alt external-icon"></i>
+                    </div>
+                    <p>Social presence</p>
+                    <div class="work-link">Visit Website →</div>
+                </div>
+                <div class="work-card" onclick="window.open('https://www.aaliyacollections.com', '_blank')">
+                    <div class="work-header">
+                        <h3>Aaliya Collections</h3>
+                        <i class="fas fa-external-link-alt external-icon"></i>
+                    </div>
+                    <p>Fashion retail</p>
+                    <div class="work-link">Visit Website →</div>
+                </div>
+                <div class="work-card" onclick="window.open('https://www.bqwatches.com', '_blank')">
+                    <div class="work-header">
+                        <h3>BQ Watches</h3>
+                        <i class="fas fa-external-link-alt external-icon"></i>
+                    </div>
+                    <p>Luxury timepieces</p>
+                    <div class="work-link">Visit Website →</div>
+                </div>
+                <div class="work-card" onclick="window.open('https://www.flowerinstincts.com', '_blank')">
+                    <div class="work-header">
+                        <h3>Flower Instincts</h3>
+                        <i class="fas fa-external-link-alt external-icon"></i>
+                    </div>
+                    <p>Floral arrangements</p>
+                    <div class="work-link">Visit Website →</div>
+                </div>
+                <div class="work-card" onclick="window.open('https://www.terracesmenswear.co.uk', '_blank')">
+                    <div class="work-header">
+                        <h3>Terraces Menswear</h3>
+                        <i class="fas fa-external-link-alt external-icon"></i>
+                    </div>
+                    <p>Men's fashion</p>
+                    <div class="work-link">Visit Website →</div>
+                </div>
+                <div class="work-card" onclick="window.open('https://www.qamaash.co.uk', '_blank')">
+                    <div class="work-header">
+                        <h3>Qamaash Bridal</h3>
+                        <i class="fas fa-external-link-alt external-icon"></i>
+                    </div>
+                    <p>Bridal couture</p>
+                    <div class="work-link">Visit Website →</div>
+                </div>
+                <div class="work-card" onclick="window.open('https://www.graciebleubridal.co.uk', '_blank')">
+                    <div class="work-header">
+                        <h3>Gracie Bleu Bridal</h3>
+                        <i class="fas fa-external-link-alt external-icon"></i>
+                    </div>
+                    <p>Wedding elegance</p>
+                    <div class="work-link">Visit Website →</div>
+                </div>
+                <div class="work-card" onclick="window.open('https://www.stacees.co.uk', '_blank')">
+                    <div class="work-header">
+                        <h3>Stacees Collection</h3>
+                        <i class="fas fa-external-link-alt external-icon"></i>
+                    </div>
+                    <p>Fashion boutique</p>
+                    <div class="work-link">Visit Website →</div>
+                </div>
+                <div class="work-card" onclick="window.open('https://arabesque-elegance.co.uk', '_blank')">
+                    <div class="work-header">
+                        <h3>Arabesque Elegance</h3>
+                        <i class="fas fa-external-link-alt external-icon"></i>
+                    </div>
+                    <p>Luxury fashion</p>
+                    <div class="work-link">Visit Website →</div>
+                </div>
+                <div class="work-card" onclick="window.open('https://blackcamels.com.pk', '_blank')">
+                    <div class="work-header">
+                        <h3>Black Camels</h3>
+                        <i class="fas fa-external-link-alt external-icon"></i>
+                    </div>
+                    <p>Pakistani brand</p>
+                    <div class="work-link">Visit Website →</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Get In Touch</h2>
+                <div class="divider"></div>
+                <p style="font-size: 1.125rem; color: #6B7280; max-width: 48rem; margin: 2rem auto 0;">
+                    Let's discuss how we can work together to create something amazing
+                </p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Email</h3>
+                        <p><a href="mailto:contact@dryousuf.com">contact@dryousuf.com</a></p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-linkedin"></i>
+                        <h3>LinkedIn</h3>
+                        <p><a href="https://linkedin.com/in/dryousuf" target="_blank">Connect with me</a></p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-globe"></i>
+                        <h3>Location</h3>
+                        <p>United Kingdom | UAE | Pakistan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer>
+        <div class="footer-container">
+            <p class="footer-quote">"Building the future, one venture at a time."</p>
+            <div class="divider"></div>
+            <p class="footer-copyright">
+                Copyright © <span id="year"></span> Dr. Yousuf – All Rights Reserved
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Set current year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Toggle mobile menu
+        function toggleMenu() {
+            const nav = document.getElementById('nav');
+            nav.classList.toggle('active');
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    document.getElementById('nav').classList.remove('active');
+                }
+            });
+        });
+
+        // Add scroll animation trigger
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.venture-card, .work-card, .ecommerce-card, .stat-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
